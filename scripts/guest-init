@@ -1,0 +1,29 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mkdir -p /proc /sys /dev /dev/pts /tmp /run /mnt/host /workspace
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+hostname campus
+chmod 1777 /tmp
+echo 'root:x:0:0:Campus Lab:/root:/bin/bash' > /etc/passwd
+echo 'root:x:0:' > /etc/group
+mkdir -p /root
+export HOME=/root TERM=xterm-256color PS1='campus:\w# '
+modprobe virtio_pci 2>/dev/null || true
+modprobe 9pnet_virtio 2>/dev/null || true
+modprobe 9p 2>/dev/null || true
+if mount -t 9p -o trans=virtio,version=9p2000.L host9p /mnt/host; then
+  echo 'CAMPUS_READY'
+  echo 'Alpine Linux | Bash | GCC'
+else
+  echo 'CAMPUS_MOUNT_FAILED'
+fi
+cd /workspace
+while true; do
+  setsid -c /bin/bash --noprofile --norc -i </dev/ttyS0 >/dev/ttyS0 2>&1
+  sleep 1
+done

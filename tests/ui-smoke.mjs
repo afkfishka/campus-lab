@@ -1,0 +1,35 @@
+import {chromium} from 'playwright';
+import serverChromium from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||await serverChromium.executablePath(),headless:true,args:serverChromium.args});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:940},acceptDownloads:true});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(process.env.APP_URL||'http://127.0.0.1:4173/');
+ await page.getByRole('button',{name:/ЛР 01 · Сортировка/}).click();
+ await page.locator('.cm-content').waitFor();
+ await page.getByRole('button',{name:'Создать файл',exact:true}).click();
+ await page.getByRole('textbox',{name:'Имя нового файла'}).fill('test.txt');
+ await page.getByRole('button',{name:'Создать файл',exact:true}).last().click();
+ await page.locator('.cm-content').fill('saved test');
+ await page.reload();
+ await page.getByRole('button',{name:'test.txt',exact:true}).click();
+ assert.match(await page.locator('.cm-content').innerText(),/saved test/);
+ const exported=page.waitForEvent('download');await page.getByRole('button',{name:'Скачать работу ZIP'}).click();assert.equal((await exported).suggestedFilename(),'lab-01.zip');
+ await page.getByRole('button',{name:'Отчёт',exact:true}).click();
+ await page.locator('.docx-wrapper').waitFor();
+ assert.match(await page.locator('.docx-wrapper').innerText(),/Демонстрационный отчёт/);
+ await page.getByRole('button',{name:'Отметить сдачу'}).click();
+ assert.equal(await page.getByRole('button',{name:'Сдано',exact:true}).count(),1);
+ await page.getByRole('button',{name:'Режим защиты'}).click();assert.equal(await page.locator('.focus-mode').count(),1);
+ await page.getByRole('button',{name:'Выйти из защиты'}).click();
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'/tmp/campus-mobile.png',fullPage:true});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.goto((process.env.APP_URL||'http://127.0.0.1:4173/')+'#home');
+ await page.getByRole('heading',{name:'Мои лабораторные'}).waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:'/tmp/campus-mobile-home.png',fullPage:true});
+ assert.deepEqual(errors,[]);
+ console.log('PASS: editor, local persistence, export ZIP, DOCX, done status, focus mode, mobile layout');
+}finally{await browser.close()}

@@ -1,0 +1,5 @@
+[
+ {"id":"siaod","name":"СИАОД","description":"Структуры и алгоритмы обработки данных","runtime":"C++17 · GCC","color":"violet","engine":"cpp"},
+ {"id":"os","name":"ОС","description":"Операционные системы","runtime":"Alpine Linux · Bash","color":"green","engine":"shell"},
+ {"id":"prpopr","name":"ПрПоПр","description":"Практикум по программированию","runtime":"Linux · C++ / Bash","color":"amber","engine":"cpp"}
+]

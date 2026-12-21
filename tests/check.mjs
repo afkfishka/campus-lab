@@ -1,0 +1,24 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import serverChromium from '@sparticuz/chromium';
+const browser=await chromium.launch({executablePath:await serverChromium.executablePath(),headless:true,args:[...serverChromium.args,'--no-sandbox','--disable-dev-shm-usage']});
+const page=await browser.newPage({viewport:{width:1440,height:940}});
+page.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE ERROR',m.text().slice(0,400))});
+page.on('requestfailed',r=>console.log('FAILED',r.url(),r.failure()));
+await page.goto(process.env.APP_URL||'http://127.0.0.1:4173/');
+await page.getByText('Сортировка массива',{exact:false}).first().waitFor();
+await page.screenshot({path:'/tmp/campus-home.png'});
+await page.getByRole('button',{name:/ЛР 01 · Сортировка/}).click();
+await page.locator('.cm-content').waitFor();
+await page.screenshot({path:'/tmp/campus-editor.png'});
+await page.getByRole('button',{name:'Отчёт',exact:true}).click();
+await page.locator('.docx-wrapper').waitFor({timeout:15000});
+console.log('DOCX',await page.locator('.docx-wrapper').innerText());
+await page.getByRole('button',{name:'Исходники',exact:true}).click();
+await page.getByRole('button',{name:'Запустить',exact:true}).click();
+for(let i=0;i<54;i++){await page.waitForTimeout(5000);const status=await page.locator('.status').innerText();const terminal=await page.locator('.xterm-rows').innerText();console.log('VM',i,status,terminal.slice(-900));if(status.includes('Код завершения')||status.includes('не смог')||status.includes('не удалось'))break;}
+assert.match(await page.locator('.status').innerText(),/Код завершения: 0/);
+assert.match(await page.locator('.xterm-rows').innerText(),/1 2 3 7 8/);
+await page.screenshot({path:'/tmp/campus-run.png'});
+await browser.close();

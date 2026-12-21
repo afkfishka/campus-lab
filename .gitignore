@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+public/runtime/kernel.bin
+public/runtime/rootfs.cpio.gz
+public/runtime/v86*.wasm
+public/catalog.json
