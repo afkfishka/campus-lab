@@ -1,7 +1,7 @@
 import {V86} from 'v86';
 const asset=p=>import.meta.env.BASE_URL+'runtime/'+p;
 const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
-const validName=s=>typeof s==='string'&&s.length>0&&s.length<=150&&!/[\\/\x00-\x1f]/.test(s)&&s!=='.'&&s!=='..';
+const validName=s=>typeof s==='string'&&s.length>0&&s.length<=300&&!/[\\\x00-\x1f]/.test(s)&&s.split('/').every(part=>part&&part!=='.'&&part!=='..');
 export class Runtime {
   constructor(onOutput,onStatus){
     this.output=onOutput; this.status=onStatus; this.vm=null; this.boot=null; this.ready=false; this.busy=false; this.tail=''; this.token=0; this.alive=true; this.decoder=new TextDecoder();
@@ -52,6 +52,7 @@ export class Runtime {
     for(const [i,f] of files.entries()){
       const guest=token+'-'+i;
       await this.vm.create_file('/'+guest,new TextEncoder().encode(f.content));
+      if(f.name.includes('/'))commands.push('mkdir -p '+quote(f.name.slice(0,f.name.lastIndexOf('/'))));
       commands.push('cp '+quote('/mnt/host/'+guest)+' '+quote(f.name)+' || exit 1');
     }
     const stdin=token+'-stdin';
@@ -61,7 +62,9 @@ export class Runtime {
         const sources=files.filter(f=>/\.(cpp|cc|cxx)$/i.test(f.name)&&(multi||f.name===entry)).map(f=>quote('./'+f.name));
         if(!sources.length)throw Error('Добавьте .cpp, .cc или .cxx файл.');
         commands.push('g++ -std=c++17 -Wall -Wextra '+sources.join(' ')+' -o /tmp/campus-program && /tmp/campus-program'+(input?' < '+quote('/mnt/host/'+stdin):''));
-      } else commands.push('bash '+quote('./'+entry)+(input?' < '+quote('/mnt/host/'+stdin):''));
+      } else if(mode==='python')commands.push('python3 '+quote('./'+entry)+(input?' < '+quote('/mnt/host/'+stdin):''));
+      else if(mode==='shell')commands.push('bash '+quote('./'+entry)+(input?' < '+quote('/mnt/host/'+stdin):''));
+      else throw Error('Для этой лабораторной доступны просмотр и скачивание материалов; исполняемого файла нет.');
     }
     const script=token+'.sh';
     await this.vm.create_file('/'+script,new TextEncoder().encode(commands.join('\n')+'\n'));
