@@ -2,7 +2,7 @@ import {V86} from 'v86';
 import {resolve} from 'node:path';
 import {readFile} from 'node:fs/promises';
 const f=x=>({url:resolve('public/runtime/'+x)});
-const vm=new V86({wasm_path:resolve('public/runtime/v86.wasm'),memory_size:768*1024*1024,vga_memory_size:2*1024*1024,bios:f('seabios.bin'),vga_bios:f('vgabios.bin'),bzimage:f('kernel.bin'),initrd:f('rootfs.cpio.gz'),cmdline:'console=ttyS0,115200 rdinit=/init loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on',filesystem:{},autostart:true,disable_keyboard:true});
+const vm=new V86({wasm_path:resolve('public/runtime/v86.wasm'),memory_size:1536*1024*1024,vga_memory_size:2*1024*1024,bios:f('seabios.bin'),vga_bios:f('vgabios.bin'),bzimage:f('kernel.bin'),initrd:f('rootfs.cpio.gz'),cmdline:'console=ttyS0,115200 rdinit=/init loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on',filesystem:{},autostart:true,disable_keyboard:true});
 let out='',sent=false, finished=false;
 async function finish(code){if(finished)return;finished=true;clearTimeout(timer);await vm.destroy();process.exit(code)}
 const timer=setTimeout(()=>{console.error('VM test timeout');finish(1)},240000);
