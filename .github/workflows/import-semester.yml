@@ -1,10 +1,11 @@
 name: Import semester 3 labs
 on:
+  push:
+    paths:
+      - '.github/workflows/import-semester.yml'
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -44,30 +45,3 @@ jobs:
             git commit -m "Import semester 3 lab sources, reports and materials"
             git push origin HEAD:main
           fi
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: campus/package-lock.json
-      - run: npm ci
-        working-directory: campus
-      - run: npm run runtime
-        working-directory: campus
-      - run: npm run build
-        working-directory: campus
-      - run: node tests/runtime-check.mjs
-        working-directory: campus
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: campus/dist
-  deploy:
-    needs: import
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy Campus Lab
-        id: deployment
-        uses: actions/deploy-pages@v4
