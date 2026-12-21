@@ -19,7 +19,7 @@ export class Runtime {
       await new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(Error('Linux не загрузился за 240 секунд.')),240000);
         this.rejectBoot=error=>{clearTimeout(timer);reject(error);};
-        const vm=this.vm=new V86({wasm_path:asset('v86.wasm'),memory_size:768*1024*1024,vga_memory_size:2*1024*1024,bios:{url:asset('seabios.bin')},vga_bios:{url:asset('vgabios.bin')},bzimage:{url:asset('kernel.bin')},initrd:{url:asset('rootfs.cpio.gz')},cmdline:'console=ttyS0,115200 rdinit=/init loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on',filesystem:{},autostart:true,disable_keyboard:true,disable_mouse:true});
+        const vm=this.vm=new V86({wasm_path:asset('v86.wasm'),memory_size:1536*1024*1024,vga_memory_size:2*1024*1024,bios:{url:asset('seabios.bin')},vga_bios:{url:asset('vgabios.bin')},bzimage:{url:asset('kernel.bin')},initrd:{url:asset('rootfs.cpio.gz')},cmdline:'console=ttyS0,115200 rdinit=/init loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on',filesystem:{},autostart:true,disable_keyboard:true,disable_mouse:true});
         vm.add_listener('download-progress',p=>{if(p.total)this.status('loading','Загрузка Linux · '+Math.round(p.loaded/p.total*100)+'%');});
         vm.add_listener('emulator-ready',()=>this.status('loading','Запуск ядра Linux…'));
         vm.add_listener('download-error',()=>this.rejectBoot?.(Error('Не удалось скачать образ Linux.')));
