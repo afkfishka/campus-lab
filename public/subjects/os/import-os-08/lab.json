@@ -1,0 +1,11 @@
+{
+  "number": 8,
+  "label": "LX7",
+  "title": "Лабораторная LX7 — Скрипты Bash и cron",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "Скрипты/add_user.sh",
+  "engine": "shell",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Некоторые команды могут требовать systemd, cron, сетевого доступа или прав установленной ОС.",
+  "imported": true
+}

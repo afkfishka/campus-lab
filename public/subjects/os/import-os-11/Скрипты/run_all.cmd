@@ -1,0 +1,76 @@
+@echo off
+title LAB3517-REPORT
+cd /d R:\
+color 07
+set PATH=C:\Windows\System32;C:\Windows
+call U:\stage_05a.cmd
+echo 05a>U:\stage.txt
+call :wait
+call U:\stage_05b.cmd
+echo 05b>U:\stage.txt
+call :wait
+call U:\stage_05c.cmd
+echo 05c>U:\stage.txt
+call :wait
+call U:\stage_06a.cmd
+echo 06a>U:\stage.txt
+call :wait
+call U:\stage_06b.cmd
+echo 06b>U:\stage.txt
+call :wait
+call U:\stage_07a.cmd
+echo 07a>U:\stage.txt
+call :wait
+call U:\stage_07b.cmd
+echo 07b>U:\stage.txt
+call :wait
+call U:\stage_08.cmd
+echo 08>U:\stage.txt
+call :wait
+call U:\stage_09.cmd
+echo 09>U:\stage.txt
+call :wait
+call U:\stage_10.cmd
+echo 10>U:\stage.txt
+call :wait
+call U:\stage_11.cmd
+echo 11>U:\stage.txt
+call :wait
+call U:\stage_13.cmd
+echo 13>U:\stage.txt
+call :wait
+call U:\stage_14.cmd
+echo 14>U:\stage.txt
+call :wait
+call U:\stage_15.cmd
+echo 15>U:\stage.txt
+call :wait
+call U:\stage_16.cmd
+echo 16>U:\stage.txt
+call :wait
+call U:\stage_17.cmd
+echo 17>U:\stage.txt
+call :wait
+call U:\stage_18.cmd
+echo 18>U:\stage.txt
+call :wait
+call U:\stage_19.cmd
+echo 19>U:\stage.txt
+call :wait
+call U:\stage_20.cmd
+echo 20>U:\stage.txt
+call :wait
+call U:\stage_21.cmd
+echo 21>U:\stage.txt
+call :wait
+call U:\stage_22.cmd
+echo 22>U:\stage.txt
+call :wait
+echo complete>U:\stage.txt
+goto :eof
+:wait
+if exist U:\captured.txt del U:\captured.txt
+:again
+if exist U:\captured.txt goto :eof
+timeout /t 1 /nobreak >nul
+goto :again

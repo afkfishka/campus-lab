@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<CodeBlocks_workspace_file>
+    <Workspace title="СИАоД — лабораторные №3–6, вариант 2">
+        <Project filename="Лабораторная №3 — Списки и стек/Задание 1 — Односвязный список/Lab3_Task1_SinglyLinkedList.cbp" active="1" />
+        <Project filename="Лабораторная №3 — Списки и стек/Задание 2 — Двусвязный список городов/Lab3_Task2_DoublyLinkedCityList.cbp" />
+        <Project filename="Лабораторная №3 — Списки и стек/Задание 3 — Стек вещественных чисел/Lab3_Task3_DynamicArrayStack.cbp" />
+        <Project filename="Лабораторная №4 — Сортировка и структуры/Задание 1 — Прямая адресация/Lab4_Task1_NumDatDirectAddressing.cbp" />
+        <Project filename="Лабораторная №4 — Сортировка и структуры/Задание 2 — Хеширование фамилии и имени/Lab4_Task2_SurnameNameHashing.cbp" />
+        <Project filename="Лабораторная №4 — Сортировка и структуры/Задание 3 — Множество городов/Lab4_Task3_CitySet.cbp" />
+        <Project filename="Лабораторная №5 — Хеширование фамилий/Lab5_SurnameHashing.cbp" />
+        <Project filename="Лабораторная №6 — Хеширование студентов/Lab6_StudentHashing.cbp" />
+    </Workspace>
+</CodeBlocks_workspace_file>

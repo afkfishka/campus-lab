@@ -1,0 +1,11 @@
+{
+  "number": 2,
+  "label": "№2.2",
+  "title": "Лабораторная №2 — Сортировка и поиск · Задание 2 — Поиск вещественных чисел",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "real_number_search.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

@@ -1,0 +1,11 @@
+{
+  "number": 3,
+  "label": "№3.1",
+  "title": "Лабораторная №3 — Списки и стек · Задание 1 — Односвязный список",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "singly_linked_list.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

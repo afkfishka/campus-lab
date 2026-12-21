@@ -1,0 +1,11 @@
+{
+  "number": 15,
+  "label": "№6",
+  "title": "Лабораторная №6 — Процессы и потоки",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "",
+  "engine": "none",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Отчёт и материалы: выполнение в Alpine Linux не эквивалентно Linux Mint/Ubuntu и VirtualBox.",
+  "imported": true
+}

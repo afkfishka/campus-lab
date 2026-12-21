@@ -1,0 +1,11 @@
+{
+  "number": 1,
+  "label": "№1.2",
+  "title": "Лабораторная №1 — Записи, стек и очередь · Задание 2 — Стек вещественных чисел",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "static_real_stack.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

@@ -1,0 +1,11 @@
+{
+  "number": 3,
+  "label": "№3.3",
+  "title": "Лабораторная №3 — Списки и стек · Задание 3 — Стек вещественных чисел",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "dynamic_array_stack.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

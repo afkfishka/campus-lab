@@ -1,0 +1,32 @@
+#!/bin/bash
+echo '<!DOCTYPE html>'
+echo '<html lang="en">'
+echo '<head>'
+echo '<meta charset="UTF-8">'
+echo '<title>System report</title>'
+echo '</head>'
+echo '<body>'
+echo '<h1>System report</h1>'
+echo '<h2>Date</h2>'
+echo '<pre>'
+date
+echo '</pre>'
+echo '<h2>System</h2>'
+echo '<pre>'
+uname -sr
+uptime
+echo '</pre>'
+echo '<h2>Memory</h2>'
+echo '<pre>'
+free -h
+echo '</pre>'
+echo '<h2>Disk</h2>'
+echo '<pre>'
+df -h | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+echo '</pre>'
+echo '<h2>Processes</h2>'
+echo '<pre>'
+ps -eo pid,comm | head -n 10 | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+echo '</pre>'
+echo '</body>'
+echo '</html>'

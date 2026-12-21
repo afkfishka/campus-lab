@@ -1,0 +1,11 @@
+{
+  "number": 16,
+  "label": "№7",
+  "title": "Лабораторная №7 — Сценарии Bash",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "Практическая часть/p1.sh",
+  "engine": "shell",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Некоторые команды могут требовать systemd, cron, сетевого доступа или прав установленной ОС.",
+  "imported": true
+}

@@ -1,0 +1,11 @@
+{
+  "number": 17,
+  "label": "№8",
+  "title": "Лабораторная №8 — Bash, вариант 2",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "Сценарии/p01.sh",
+  "engine": "shell",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Некоторые команды могут требовать systemd, cron, сетевого доступа или прав установленной ОС.",
+  "imported": true
+}

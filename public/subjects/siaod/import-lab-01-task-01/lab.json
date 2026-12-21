@@ -1,0 +1,11 @@
+{
+  "number": 1,
+  "label": "№1.1",
+  "title": "Лабораторная №1 — Записи, стек и очередь · Задание 1 — Записи студентов",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "student_records_file.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

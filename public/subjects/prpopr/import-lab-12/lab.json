@@ -1,0 +1,11 @@
+{
+  "number": 12,
+  "label": "№12",
+  "title": "Лабораторная №12 — ГИС и ООП",
+  "description": "Python 3 · оригинальные файлы лабораторной",
+  "entry": "lab12.py",
+  "engine": "python",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Часть работ требует matplotlib, pygame, scikit-learn, sympy или folium. Эти библиотеки и графические окна не включены в браузерную Linux-среду; исходники и отчёты доступны для просмотра и экспорта.",
+  "imported": true
+}

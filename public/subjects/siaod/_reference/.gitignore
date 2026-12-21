@@ -1,0 +1,17 @@
+bin/
+obj/
+*.exe
+*.o
+*.a
+*.layout
+*.depend
+*.cbTemp
+*.dat
+Temp.dat
+Num.dat
+Students.txt
+header.txt
+log.txt
+[0-9]*.txt
+students.txt
+numbers_1000.txt

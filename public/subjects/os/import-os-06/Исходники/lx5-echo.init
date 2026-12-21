@@ -1,0 +1,73 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          lx5-echo
+# Required-Start:    $remote_fs $network
+# Required-Stop:     $remote_fs $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: LX5 TCP Echo Server
+### END INIT INFO
+set -e
+
+pidfile=/run/lx5-echo.pid
+python=/usr/bin/python3
+server=/usr/local/bin/lx5-echo.py
+
+if [ "$1" != status ] && [ "$(id -u)" -ne 0 ]
+then
+    echo 'Запустите команду через sudo'
+    exit 1
+fi
+
+running()
+{
+    if [ ! -f "$pidfile" ]
+    then
+        return 1
+    fi
+    pid=$(cat "$pidfile")
+    case "$pid" in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    if ! start-stop-daemon --status --pidfile "$pidfile" --exec "$python" --user nobody
+    then
+        return 1
+    fi
+    grep -Fzx "$server" "/proc/$pid/cmdline" >/dev/null 2>&1
+}
+
+case "$1" in
+    start)
+        if running
+        then
+            echo 'LX5 echo-server уже работает'
+        else
+            rm -f "$pidfile"
+            start-stop-daemon --start --quiet --background --make-pidfile --pidfile "$pidfile" --chuid nobody --exec "$python" -- "$server"
+        fi
+        ;;
+    stop)
+        if running
+        then
+            start-stop-daemon --stop --quiet --pidfile "$pidfile" --exec "$python" --user nobody --retry TERM/5/KILL/5
+        fi
+        rm -f "$pidfile"
+        ;;
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+    status)
+        if running
+        then
+            echo 'LX5 echo-server работает'
+        else
+            echo 'LX5 echo-server остановлен'
+            exit 3
+        fi
+        ;;
+    *)
+        echo 'Использование: lx5-echo start|stop|restart|status'
+        exit 2
+        ;;
+esac

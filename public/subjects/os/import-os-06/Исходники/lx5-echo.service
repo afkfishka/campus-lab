@@ -1,0 +1,13 @@
+[Unit]
+Description=LX5 TCP Echo Server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/lx5-echo.py
+User=nobody
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

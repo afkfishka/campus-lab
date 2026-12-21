@@ -1,0 +1,11 @@
+{
+  "number": 5,
+  "label": "LX4",
+  "title": "Лабораторная LX4 — Пакеты и процессы",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "",
+  "engine": "none",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Отчёт и материалы: выполнение в Alpine Linux не эквивалентно Linux Mint/Ubuntu и VirtualBox.",
+  "imported": true
+}

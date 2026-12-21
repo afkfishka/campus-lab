@@ -1,0 +1,11 @@
+{
+  "number": 6,
+  "label": "№6.1",
+  "title": "Лабораторная №6 — Хеширование студентов",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "student_hashing_collision_files.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

@@ -1,0 +1,11 @@
+{
+  "number": 5,
+  "label": "№5.1",
+  "title": "Лабораторная №5 — Хеширование фамилий",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "surname_hashing_collision_files.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

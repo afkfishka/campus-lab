@@ -1,0 +1,11 @@
+{
+  "number": 12,
+  "label": "№2",
+  "title": "Лабораторная №2 — Командные файлы",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "",
+  "engine": "none",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Windows CMD — просмотр и скачивание; Linux не запускает .cmd.",
+  "imported": true
+}

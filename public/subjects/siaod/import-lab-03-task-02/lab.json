@@ -1,0 +1,11 @@
+{
+  "number": 3,
+  "label": "№3.2",
+  "title": "Лабораторная №3 — Списки и стек · Задание 2 — Двусвязный список городов",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "doubly_linked_city_list.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

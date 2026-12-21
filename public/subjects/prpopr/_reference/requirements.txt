@@ -1,0 +1,5 @@
+matplotlib
+pygame
+scikit-learn
+sympy
+folium

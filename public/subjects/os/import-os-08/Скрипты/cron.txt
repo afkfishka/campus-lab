@@ -1,0 +1,2 @@
+* * * * * /bin/bash /home/mint/lx7/clock.sh
+*/10 * * * * /bin/bash /home/mint/lx7/cleanup_clock.sh

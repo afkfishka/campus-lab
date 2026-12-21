@@ -1,0 +1,11 @@
+{
+  "number": 11,
+  "label": "№1",
+  "title": "Лабораторная №1 — Командная строка Windows",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "",
+  "engine": "none",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Windows CMD — просмотр и скачивание; Linux не запускает .cmd.",
+  "imported": true
+}

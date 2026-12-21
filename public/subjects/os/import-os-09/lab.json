@@ -1,0 +1,11 @@
+{
+  "number": 9,
+  "label": "LX8",
+  "title": "Лабораторная LX8 — Обработка текста",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "Скрипты/parse_log.sh",
+  "engine": "shell",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Некоторые команды могут требовать systemd, cron, сетевого доступа или прав установленной ОС.",
+  "imported": true
+}

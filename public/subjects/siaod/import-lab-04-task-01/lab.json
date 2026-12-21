@@ -1,0 +1,11 @@
+{
+  "number": 4,
+  "label": "№4.1",
+  "title": "Лабораторная №4 — Сортировка и структуры · Задание 1 — Прямая адресация",
+  "description": "Оригинальные файлы C++ и проект Code::Blocks из nvsu-semester-3",
+  "entry": "num_dat_direct_addressing.cpp",
+  "engine": "cpp",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "",
+  "imported": true
+}

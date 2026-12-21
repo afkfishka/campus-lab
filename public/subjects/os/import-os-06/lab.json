@@ -1,0 +1,11 @@
+{
+  "number": 6,
+  "label": "LX5",
+  "title": "Лабораторная LX5 — Управление службами",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "Исходники/install-auto.sh",
+  "engine": "shell",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Некоторые команды могут требовать systemd, cron, сетевого доступа или прав установленной ОС.",
+  "imported": true
+}

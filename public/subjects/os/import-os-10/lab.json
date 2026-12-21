@@ -1,0 +1,11 @@
+{
+  "number": 10,
+  "label": "LX9",
+  "title": "Лабораторная LX9 — Настройка сети",
+  "description": "Оригинальный отчёт, исходники и материалы",
+  "entry": "",
+  "engine": "none",
+  "source": "afkfishka/nvsu-semester-3",
+  "limitations": "Отчёт и материалы: выполнение в Alpine Linux не эквивалентно Linux Mint/Ubuntu и VirtualBox.",
+  "imported": true
+}
