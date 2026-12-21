@@ -13,7 +13,7 @@ tmp=$(mktemp -d)
 container=""
 cleanup(){ if [[ -n "$container" ]]; then docker rm -f "$container" >/dev/null 2>&1 || true; fi; sudo rm -rf -- "$tmp"; }
 trap cleanup EXIT
-container=$(docker create --platform linux/386 alpine:3.22 sh -c 'apk add --no-cache linux-virt bash g++ make coreutils findutils grep sed util-linux procps nano && depmod -a "$(ls /lib/modules | head -n1)"')
+container=$(docker create --platform linux/386 alpine:3.22 sh -c 'apk add --no-cache linux-virt bash g++ python3 py3-pip make coreutils findutils grep sed util-linux procps nano && depmod -a "$(ls /lib/modules | head -n1)"')
 docker start -a "$container"
 mkdir "$tmp/root"
 docker export "$container" | sudo tar -x -C "$tmp/root"
